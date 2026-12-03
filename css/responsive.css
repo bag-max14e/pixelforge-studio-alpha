@@ -1,0 +1,27 @@
+/* ============================================================ Responsive */
+@media (max-width: 1100px) {
+  .settings-grid { grid-template-columns: 1fr; }
+  .editor { grid-template-columns: 1fr 300px; }
+  :root { --panel-w: 300px; }
+}
+
+@media (max-width: 860px) {
+  :root { --sidebar-w: 76px; }
+  .brand__text, .nav__item span, .engine-chip__label, .nav__badge { display: none; }
+  .nav__item { justify-content: center; padding: 12px; }
+  .nav__item.active::before { left: -12px; }
+  .brand { justify-content: center; padding: 6px 0 18px; }
+  .engine-chip { justify-content: center; padding: 10px; }
+  .mode-grid { grid-template-columns: 1fr; }
+  .topbar__status .status-pill { display: none; }
+
+  .editor { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .panel { border-left: none; border-top: 1px solid var(--line); max-height: 46vh; }
+}
+
+@media (max-width: 560px) {
+  .view__inner { padding: 16px; }
+  .page-head h1 { font-size: 20px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .compare-grid { grid-template-columns: 1fr; }
+}

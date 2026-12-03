@@ -1,0 +1,114 @@
+/* ============================================================ Layout — app shell, sidebar, topbar, view */
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  background: var(--bg-1);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px;
+  gap: 8px;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 8px 18px;
+}
+.brand__logo { width: 38px; height: 38px; border-radius: 10px; box-shadow: var(--sh-2); }
+.brand__text { display: flex; flex-direction: column; line-height: 1.05; }
+.brand__name { font-weight: 700; font-size: 17px; letter-spacing: .2px; }
+.brand__studio { font-size: 10px; letter-spacing: 3.5px; color: var(--accent); font-weight: 600; margin-top: 3px; }
+
+.nav { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.nav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  color: var(--tx-2);
+  font-weight: 500;
+  font-size: 13.5px;
+  position: relative;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.nav__item svg { width: 19px; height: 19px; stroke-width: 1.7; }
+.nav__item:hover { background: var(--bg-3); color: var(--tx-1); }
+.nav__item.active { background: var(--bg-3); color: var(--tx-0); }
+.nav__item.active::before {
+  content: "";
+  position: absolute; left: -12px; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 22px; border-radius: 0 3px 3px 0;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-line);
+}
+.nav__item.active svg { color: var(--accent); }
+.nav__badge {
+  margin-left: auto; font-size: 10.5px; font-weight: 600;
+  background: var(--bg-5); color: var(--tx-2);
+  padding: 1px 7px; border-radius: 20px;
+}
+.nav__item.active .nav__badge { background: var(--accent-soft); color: var(--accent-hi); }
+
+.sidebar__footer { padding-top: 10px; border-top: 1px solid var(--line-soft); }
+.engine-chip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 11px; border-radius: var(--r-sm);
+  background: var(--bg-2); font-size: 12px; color: var(--tx-2);
+}
+.engine-chip__dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--amber); box-shadow: 0 0 8px var(--amber);
+  animation: pulse 1.6s var(--ease) infinite;
+}
+.engine-chip.ready .engine-chip__dot { background: var(--green); box-shadow: 0 0 8px var(--green); animation: none; }
+.engine-chip.warn .engine-chip__dot { background: var(--amber); }
+
+/* ---------- Main ---------- */
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg-0); }
+
+.topbar {
+  height: var(--topbar-h);
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(16,18,23,.72);
+  backdrop-filter: blur(10px);
+  z-index: 15;
+}
+.topbar__menu { display: none; }
+.topbar__title { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+#topbarMode { font-weight: 600; font-size: 14.5px; }
+.topbar__file { font-size: 12px; color: var(--tx-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; }
+.topbar__status { margin-left: auto; display: flex; gap: 8px; }
+.status-pill {
+  font-size: 11.5px; color: var(--tx-2);
+  background: var(--bg-2); border: 1px solid var(--line);
+  padding: 4px 10px; border-radius: 20px; white-space: nowrap;
+}
+.status-pill.on { color: var(--green); border-color: rgba(63,206,143,.3); }
+.status-pill.off { color: var(--tx-3); }
+
+.view {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+  outline: none;
+}
+.view__inner { padding: 24px; max-width: 1600px; margin: 0 auto; }
+
+/* Page heading */
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; gap: 16px; flex-wrap: wrap; }
+.page-head h1 { font-size: 24px; font-weight: 700; letter-spacing: -.3px; }
+.page-head p { color: var(--tx-2); font-size: 13.5px; margin-top: 4px; }
+.page-head__actions { display: flex; gap: 10px; }
